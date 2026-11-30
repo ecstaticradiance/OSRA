@@ -1,5 +1,9 @@
 # OSRA — Decision-Grade AI Agent
 
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ecstaticradiance/OSRA/pulls)
+[![GitHub stars](https://img.shields.io/github/stars/ecstaticradiance/OSRA.svg?style=social)](https://github.com/ecstaticradiance/OSRA)
+
 ---
 
 ## English
