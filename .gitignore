@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Secrets — never commit API keys or private keys
+.env
+.env.*
+!.env.example
+keys/
+*.pem
+*.key
+
+# Runtime data / state
+ledger.json
+ledger.json.tmp
+graph_store.json
+trace.json
+graph_backups/
+results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,15 @@
+fastapi>=0.115
+uvicorn>=0.34
+python-multipart>=0.0.9
+pydantic>=2.11
+requests>=2.32
+python-dotenv>=1.0
+openai>=2.8
+PyPDF2>=3.0
+python-docx>=1.1
+cryptography>=43.0
+pandas>=2.2
+streamlit>=1.40
+scikit-learn>=1.5
+matplotlib>=3.9
+requests>=2.32

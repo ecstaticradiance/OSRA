@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advisor OSRA — Decision-Grade AI</title>
+    <link rel="stylesheet" href="/static/styles.css?v=3">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🛡️</div>
+            <div>
+                <div class="logo-title">ADVISOR</div>
+                <div class="logo-sub">OSRA · WSRA</div>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <button class="nav-item active" data-view="chat">💬 Чат-агент</button>
+            <button class="nav-item" data-view="graph">🌐 Граф знаний</button>
+            <button class="nav-item" data-view="ingest">📄 Ингестия</button>
+            <button class="nav-item" data-view="audit">🔒 Аудит</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-indicator" id="api-status">
+                <span class="pulse"></span> Проверка API...
+            </div>
+            <div class="graph-summary" id="graph-summary"></div>
+        </div>
+    </div>
+
+    <main class="main">
+        <!-- ============ CHAT ============ -->
+        <section id="chat" class="view chat-view active">
+            <div class="chat-header">
+                <h1>💬 Чат-агент Advisor</h1>
+                <p class="subtitle">Вопрос → задача → веб-поиск → граф знаний → семантический вывод → аудит</p>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message agent">
+                        <div class="message-body">
+                            <div class="message-name">🛡️ Advisor</div>
+                            <div class="message-text">
+                                Здравствуйте. Я — Advisor, агент принятия решений на основе гибридной волново-семантической архитектуры (WSRA/OSRA).
+                                Задайте вопрос о связях между сущностями или загрузите документ — я исследую граф знаний и предоставлю
+                                полностью аудируемую цепочку рассуждений.
+                            </div>
+                            <div class="quick-chips">
+                                <button class="chip" data-q="Есть ли скрытый контроль А над Я через офшоры?">Контроль А → Я</button>
+                                <button class="chip" data-q="Проверь связь FirstSentience с SheltonStreet">FirstSentience → SheltonStreet</button>
+                                <button class="chip" data-q="Что известно о 1stFormations?">Что известно о 1stFormations?</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-row">
+                    <div class="attach-buttons">
+                        <label class="attach-btn" title="Загрузить файл (PDF/TXT/DOCX/CSV/JSON)">
+                            📎 <input type="file" id="chat-file" accept=".pdf,.txt,.docx,.csv,.tsv,.json" hidden>
+                        </label>
+                        <button class="attach-btn" id="btn-url-toggle" title="Импортировать по URL">🔗</button>
+                    </div>
+                    <div class="chat-input-wrap">
+                        <textarea id="chat-input" rows="2" placeholder="Напишите вопрос..."></textarea>
+                        <div class="url-row" id="url-row" style="display:none">
+                            <input type="text" id="chat-url" placeholder="https://example.com/article">
+                            <button id="btn-url-import" class="btn-small">Импорт</button>
+                        </div>
+                    </div>
+                    <button id="btn-send" class="btn-primary">➤ Отправить</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ GRAPH ============ -->
+        <section id="graph" class="view">
+            <h1>Граф знаний</h1>
+            <p class="subtitle">Семантические триплеты: субъект — предикат — объект</p>
+
+            <div class="panel">
+                <div class="graph-container">
+                    <div class="graph-toolbar">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Режим</label>
+                                <select id="graph-mode">
+                                    <option value="subset" selected>Подграф (читаемый)</option>
+                                    <option value="full">Весь граф</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Подсветка S0</label>
+                                <select id="graph-highlight">
+                                    <option value="none">Выкл</option>
+                                    <option value="active" selected>Активное окно</option>
+                                </select>
+                            </div>
+                            <div class="form-group form-group-btn">
+                                <button id="btn-graph-refresh" class="btn-primary">⟳ Перерисовать</button>
+                            </div>
+                        </div>
+                        <div class="graph-hint">Колесо — масштаб · Перетаскивание — перемещение</div>
+                    </div>
+                    <div class="graph-container">
+                        <canvas id="graph-canvas" width="1000" height="600"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Таблица рёбер</h2>
+                <div class="table-wrap">
+                    <table id="edges-table">
+                        <thead>
+                            <tr><th>Субъект</th><th>Предикат</th><th>Объект</th><th>Вес</th><th>Источник</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ INGEST ============ -->
+        <section id="ingest" class="view">
+            <h1>Ингестия документов</h1>
+            <p class="subtitle">LLM API (Mercury) — превращение текста в триплеты графа знаний</p>
+
+            <div class="panel">
+                <label for="doc-text">Текст документа (юридический / корпоративный / новостной):</label>
+                <textarea id="doc-text" rows="8">1st Formations Limited certifies service address for officer of FirstSentience Ltd at 71-75 Shelton Street, Covent Garden, London.</textarea>
+                <div class="form-row">
+                    <button id="btn-ingest" class="btn-primary">📄 Парсинг через LLM</button>
+                    <span id="ingest-result" class="inline-status"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ AUDIT ============ -->
+        <section id="audit" class="view">
+            <h1>Аудит и Provenance</h1>
+            <p class="subtitle">Decision-Grade криптографические пакеты доказательств + журнал (ledger)</p>
+
+            <div class="panel">
+                <div class="form-row">
+                    <button id="btn-ledger" class="btn-primary">🔒 Проверить целостность журнала</button>
+                    <a id="btn-ledger-export" class="btn-primary" href="/api/ledger/export?format=txt" download="ledger.txt" style="text-decoration:none">⬇️ Скачать журнал (txt)</a>
+                    <a id="btn-ledger-export-json" class="btn-primary" href="/api/ledger/export?format=json" download="ledger.json" style="text-decoration:none">⬇️ Скачать (json)</a>
+                    <a id="btn-ledger-export-pdf" class="btn-primary" href="/api/ledger/export?format=pdf" download="ledger_audit.pdf" style="text-decoration:none">⬇️ Скачать (PDF)</a>
+                    <span id="ledger-status" class="inline-status"></span>
+                </div>
+                <div id="ledger-results" style="margin-top:14px"></div>
+            </div>
+
+            <div class="panel">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Источник</label>
+                        <select id="audit-source"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Цель</label>
+                        <select id="audit-destination"></select>
+                    </div>
+                    <div class="form-group form-group-btn">
+                        <button id="btn-audit" class="btn-primary">🔒 Сформировать пакет</button>
+                    </div>
+                </div>
+                <div id="audit-results"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js?v=3"></script>
+</body>
+</html>
