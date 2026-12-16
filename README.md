@@ -25,6 +25,14 @@ OSRA is not "another LLM chatbot". It is a hybrid reasoning system:
 - **Cryptographic provenance** — append-only ledger with hash chain, Ed25519
   signatures, Merkle anchors, and solution re-verification (`verify_solution`).
 
+### Role fit — which task this project solves
+
+This repository is the **flagship AI Engineer portfolio piece**. It demonstrates:
+
+- Production-grade LLM agent architecture (not a thin API wrapper): ingestion → knowledge graph → hybrid reasoning (Kuramoto physics + semantic tree) → verifiable output.
+- Solving hard reliability tasks for AI decision systems: deterministic logic, policy-as-code, two-level audit, cryptographic ledger.
+- Full-stack delivery: FastAPI backend + SPA dashboard + test suite.
+
 ### Why it matters
 
 | Problem | OSRA answer |
